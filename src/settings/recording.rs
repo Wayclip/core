@@ -7,6 +7,7 @@ use std::{
     fmt::{Display, Formatter},
     str::FromStr,
 };
+use strum_macros::Display;
 
 const DEFAULT_LENGTH_SECONDS: u64 = 120;
 const DEFAULT_RESOLUTION: (u64, u64) = (1920, 1080);
@@ -53,6 +54,104 @@ pub struct VideoSettings {
     pub codec: VideoCodec,
     /// The bitrate at which its recorded
     pub bitrate_kbps: Bitrate,
+    /// Mode that will be enforced when capturing frames
+    pub capture_mode: CaptureMode,
+    /// The upload method that we will use for frames
+    pub upload_method: UploadMethod,
+}
+
+// TODO: Consider joining this with upload method?
+/// Video memory type
+#[derive(Clone, Debug, strum_macros::Display)]
+pub enum VideoMemoryType {
+    /// Invalid/None option; not clean
+    None,
+    /// DmaBuf, zero-copy
+    #[strum(serialize = "memory:DMABuf")]
+    DMABuf,
+    /// Uses glupload and so on
+    #[strum(serialize = "memory:GLMemory")]
+    GLMemory,
+    /// Uses cudaupload and so on
+    #[strum(serialize = "memory:CUDAMemory")]
+    CUDAMemory,
+    /// Not tested yet.
+    #[strum(serialize = "memory:VAMemory")]
+    VAMemory,
+}
+
+/// The upload method that we will use for frames
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq, Default, Display)]
+pub enum UploadMethod {
+    #[default]
+    /// No need to upload.
+    Direct,
+    /// We will use the `cudaupload` elements
+    Cuda,
+    /// We will use the `glupload` elements
+    Gl,
+}
+
+impl FromStr for UploadMethod {
+    type Err = WayclipError;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s.trim().to_lowercase().as_str() {
+            "direct" => Ok(Self::Direct),
+            "cuda" => Ok(Self::Cuda),
+            "gl" => Ok(Self::Gl),
+            _ => Err(WayclipError::Validation("Invalid upload method".into())),
+        }
+    }
+}
+
+impl UploadMethod {
+    /// This will return the two gstreamer elements that have to be present to use the upload
+    /// method.
+    pub fn get_gstreamer_elements(&self) -> [&str; 2] {
+        match self {
+            Self::Cuda => ["cudaupload", "cudaconvertscale"],
+            Self::Gl => ["glupload", "glcolorconvert"],
+            Self::Direct => ["", ""],
+        }
+    }
+
+    /// Method to access the memory type that is used for the frames
+    pub fn get_memory_type(&self) -> VideoMemoryType {
+        match self {
+            Self::Direct => VideoMemoryType::None,
+            Self::Cuda => VideoMemoryType::CUDAMemory,
+            Self::Gl => VideoMemoryType::GLMemory,
+        }
+    }
+}
+
+/// Mode that will be enforced when capturing frames
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq, Default, Display)]
+pub enum CaptureMode {
+    #[default]
+    /// Offers zero-copy efficiency
+    DMABuf,
+    /// Copies frames into system memory
+    SysMemory,
+}
+
+impl FromStr for CaptureMode {
+    type Err = WayclipError;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s
+            .trim()
+            .to_lowercase()
+            .replace("-", "")
+            .replace("_", "")
+            .as_str()
+        {
+            "dmabuf" => Ok(Self::DMABuf),
+            "sysmemory" => Ok(Self::SysMemory),
+            _ => Err(WayclipError::Validation("Invalid capture mode".into())),
+        }
+    }
 }
 
 impl VideoSettings {
@@ -73,6 +172,8 @@ impl Default for VideoSettings {
             fps: Fps::default(),
             codec: VideoCodec::default(),
             bitrate_kbps: Bitrate::default(),
+            capture_mode: CaptureMode::default(),
+            upload_method: UploadMethod::default(),
         }
     }
 }

@@ -350,6 +350,22 @@ type = "bool"
 default = true
 introduced_in = "0.1.2"
 
+[settings.recording_video_capture_mode]
+key = "recording.video.capture_mode"
+location = "recording.video"
+field_name = "capture_mode"
+type = "capture_mode"
+default = "DMABuf"
+introduced_in = "0.1.9"
+
+[settings.recording_video_upload_method]
+key = "recording.video.upload_method"
+location = "recording.video"
+field_name = "upload_method"
+type = "upload_method"
+default = "Direct"
+introduced_in = "0.1.9"
+
 [[versions]]
 version = "0.1.1"
 changes = [
@@ -379,4 +395,11 @@ changes = [
   { action = "insert", setting_id = "game_discovery_discord_rich_presence_enable_promo" },
   { action = "insert", setting_id = "game_discovery_discord_rich_presence_display_profile" },
   { action = "insert", setting_id = "output_language" },
+]
+
+[[versions]]
+version = "0.1.9"
+changes = [
+  { action = "insert", setting_id = "recording_video_capture_mode" },
+  { action = "insert", setting_id = "recording_video_upload_method" },
 ]

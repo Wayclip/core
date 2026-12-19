@@ -2,7 +2,10 @@ use crate::{
     models::{error::WayclipError, input::keyboard::WayclipKeyCombo},
     settings::{
         output::{Directory, Prune, VideoFormat},
-        recording::{AudioCodec, AudioLevel, Bitrate, Fps, Resolution, SampleRate, VideoCodec},
+        recording::{
+            AudioCodec, AudioLevel, Bitrate, CaptureMode, Fps, Resolution, SampleRate,
+            UploadMethod, VideoCodec,
+        },
         schema::{SCHEMA, SettingsDefinition},
     },
 };
@@ -93,6 +96,14 @@ impl SettingsRegistry {
                 let key_combo: WayclipKeyCombo = serde_json::from_value(value)?;
                 Ok(serde_json::to_value(key_combo)?)
             }
+            "capture_mode" => {
+                let capture_mode: CaptureMode = serde_json::from_value(value)?;
+                Ok(serde_json::to_value(capture_mode)?)
+            }
+            "upload_method" => {
+                let upload_method: UploadMethod = serde_json::from_value(value)?;
+                Ok(serde_json::to_value(upload_method)?)
+            }
             _ => Err(WayclipError::NotFound(
                 "No type handler found for this key".into(),
             )),
@@ -166,6 +177,14 @@ impl SettingsRegistry {
             "key_combo" => {
                 let key_combo: WayclipKeyCombo = value.parse()?;
                 Ok(serde_json::to_value(key_combo)?)
+            }
+            "capture_mode" => {
+                let capture_mode: CaptureMode = value.parse()?;
+                Ok(serde_json::to_value(capture_mode)?)
+            }
+            "upload_method" => {
+                let upload_method: UploadMethod = value.parse()?;
+                Ok(serde_json::to_value(upload_method)?)
             }
             _ => Err(WayclipError::NotFound(
                 "No type handler found for this key".into(),
