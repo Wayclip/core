@@ -60,7 +60,7 @@ impl Default for GameDiscovery {
     fn default() -> Self {
         Self {
             enabled: true,
-            poll_interval_s: 20,
+            poll_interval_s: 5,
             discord_rich_presence: DiscordRichPresence {
                 enabled: true,
                 enable_promo: true,
