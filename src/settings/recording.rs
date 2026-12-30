@@ -83,12 +83,12 @@ pub enum VideoMemoryType {
 /// The upload method that we will use for frames
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq, Default, Display)]
 pub enum UploadMethod {
-    #[default]
     /// No need to upload.
     Direct,
     /// We will use the `cudaupload` elements
     Cuda,
     /// We will use the `glupload` elements
+    #[default]
     Gl,
 }
 
