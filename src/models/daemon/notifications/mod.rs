@@ -103,7 +103,7 @@ impl NotificationManager {
         settings: &NotificationSettings,
         content: String,
     ) -> Result<(), WayclipError> {
-        log::info!("Notification Event Triggered: {:?}", event);
+        log::debug!("Notification Event Triggered: {:?}", event);
         NotificationSound::process_audio_event(&event, settings);
         NotificationManager::process_message_event(&event, settings, content);
 
