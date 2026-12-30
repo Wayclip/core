@@ -215,16 +215,6 @@ pub struct WayclipKeyCombo {
     pub key_modifiers: WayclipKeyModifiers,
 }
 
-impl std::fmt::Display for WayclipKeyCombo {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        if self.key_modifiers.is_empty() {
-            write!(f, "{}", self.key_code)
-        } else {
-            write!(f, "{}+{}", self.key_modifiers, self.key_code)
-        }
-    }
-}
-
 impl WayclipKeyCombo {
     /// Method to create a new combo
     pub fn new(key_code: WayclipKeyCode, key_modifiers: WayclipKeyModifiers) -> Self {
@@ -235,8 +225,17 @@ impl WayclipKeyCombo {
     }
 
     /// Method to build the trigger
-    pub fn build_trigger(&self) -> String {
-        self.to_string()
+    pub fn build_trigger(&self, concat: &'static str) -> String {
+        if self.key_modifiers.is_empty() {
+            format!("{}", self.key_code)
+        } else {
+            format!(
+                "{}{}{}",
+                self.key_modifiers.build_modifiers(concat),
+                concat,
+                self.key_code
+            )
+        }
     }
 }
 
@@ -316,10 +315,12 @@ impl From<WayclipKeyModifiers> for Modifiers {
     }
 }
 
-impl std::fmt::Display for WayclipKeyModifiers {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl WayclipKeyModifiers {
+    /// A method which allows to 'build' the modifiers string, with a choice of concatenating
+    /// charcter(s)
+    pub fn build_modifiers(&self, concat: &'static str) -> String {
         if self.is_empty() {
-            return write!(f, "null");
+            return String::default();
         }
 
         let mut parts = Vec::new();
@@ -337,7 +338,7 @@ impl std::fmt::Display for WayclipKeyModifiers {
             parts.push("LOGO");
         }
 
-        write!(f, "{}", parts.join("+"))
+        format!("{}", parts.join(concat))
     }
 }
 
@@ -350,6 +351,6 @@ impl TryFrom<String> for WayclipKeyCombo {
 
 impl From<WayclipKeyCombo> for String {
     fn from(val: WayclipKeyCombo) -> Self {
-        val.to_string()
+        val.build_trigger("+")
     }
 }
