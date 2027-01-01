@@ -99,25 +99,13 @@ pub trait Daemon {
 )]
 pub trait SystemdManager {
     /// Starts a systemd service
-    async fn start_unit(
-        &self,
-        name: &str,
-        mode: &str,
-    ) -> zbus::Result<zbus::zvariant::OwnedObjectPath>;
+    async fn start_unit(&self, name: &str, mode: &str) -> zbus::Result<zbus::OwnedObjectPath>;
 
     /// Stops a systemd service
-    async fn stop_unit(
-        &self,
-        name: &str,
-        mode: &str,
-    ) -> zbus::Result<zbus::zvariant::OwnedObjectPath>;
+    async fn stop_unit(&self, name: &str, mode: &str) -> zbus::Result<zbus::OwnedObjectPath>;
 
     /// Restarts a systemd service
-    async fn restart_unit(
-        &self,
-        name: &str,
-        mode: &str,
-    ) -> zbus::Result<zbus::zvariant::OwnedObjectPath>;
+    async fn restart_unit(&self, name: &str, mode: &str) -> zbus::Result<zbus::OwnedObjectPath>;
 
     /// Enables one or more systemd services
     async fn enable_unit_files(

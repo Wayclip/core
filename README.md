@@ -13,14 +13,13 @@ This library provides useful types, models, and methods for the API & APP to use
 
 | Package Name                 | Required? | Minimum Version | Notes                                             |
 | ---------------------------- | --------- | --------------- | ------------------------------------------------- |
-| `gstreamer-1.0`              | Yes       | `>= 1.14`       | Required by`gstreamer`                            |
-| `gstreamer-plugins-base-1.0` | Yes       | `>= 1.14`       | Required by `gstreamer-app` & `gstreamer-pbutils` |
-| `ffmpeg`                     | Yes       | `>= 4.4`        | Required by `rust_ffmpeg`                         |
-| `libudev`                    | Yes       | `>= 199`        | Required by `gilrs`                               |
-| `alsa-lib`                   | Yes       | `>= 1.0.27`     | Required by `rodio`                               |
-| `openssl`                    | Yes       | `>= 1.1.1`      | Required by `reqwest`                             |
-| `libpipewire-0.3`            | No        | `>= 0.3.0`      | Required only if `errors` feature enabled         |
-| `libsecret-1`                | No        | `>= 0.18`       | Used by `keyring`                                 |
+| `gstreamer-1.0`              | Yes       | `>= 1.14`       | Required by `gstreamer`                            |
+| `gstreamer-plugins-base-1.0` | Yes       | `>= 1.14`       | Required by `gstreamer-pbutils`                    |
+| `ffmpeg`                     | Yes       | `>= 4.4`        | Used by trim and fallback preview commands         |
+| `libudev`                    | Yes       | `>= 199`        | Required by `gilrs`                                |
+| `alsa-lib`                   | No        | `>= 1.0.27`     | Required with `errors` / `daemon` (via `rodio`)    |
+| `openssl`                    | No        | `>= 1.1.1`      | Required with `openapi` (via `sea-orm`/native-tls) |
+| `libpipewire-0.3`            | No        | `>= 0.3.0`      | Required with `errors` / `daemon`                  |
 
 ## Platforms supported
 
@@ -36,6 +35,7 @@ This library provides useful types, models, and methods for the API & APP to use
 | Feature Flag | Description                                                                                          | Default |
 | ------------ | ---------------------------------------------------------------------------------------------------- | ------- |
 | `openapi`    | Enables the generation of [`utoipa`](https://docs.rs/utoipa/latest/utoipa/) types for use in OpenAPI | No      |
+| `daemon`     | Enables daemon-facing models and methods (PipeWire, notifications, doctor, D-Bus client)             | No      |
 | `errors`     | Expands the available error variants in `WayclipError` — accounts for heavier crates                 | No      |
 
 ## License
