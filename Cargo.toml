@@ -6,6 +6,7 @@ repository = "https://github.com/Wayclip/core"
 license = "MIT"
 version = "0.1.9"
 edition = "2024"
+rust-version = "1.96"
 readme = "README.md"
 
 [dependencies]
@@ -64,7 +65,7 @@ tokio = { version = "1.55.1", features = ["full"] }
 toml = "1.2.3"
 url = { version = "2.5.9", features = ["serde"] }
 utoipa = {
-  version = "5.5.0",
+  version = "6.0.0",
   features = [
     "actix_extras",
     "chrono",
